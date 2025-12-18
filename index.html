@@ -1,0 +1,254 @@
+<HTML>
+<head>
+<script type="text/javascript">
+//+
+var i=true;
+var d=0;
+var e1,e2,e3,e4,e5,e6,e7,e8,e9;
+function rese()
+{
+d=0;
+i=true;
+document.getElementById("p1").innerHTML="<p></p>";
+document.getElementById("p1").classList.remove("win"); 
+for (let i = 1; i <= 9; i++) {
+        document.forms["myform"]["t" + i].disabled = false;
+    }
+}
+
+function change(b)
+{
+
+if(document.forms["myform"][b].value=='')
+{
+i=!i;
+let clickSound = document.getElementById("clickSound");
+clickSound.currentTime = 0;  // restart sound
+clickSound.play();
+if(i==true)
+{
+document.forms["myform"][b].value="x";
+}
+else
+{
+document.forms["myform"][b].value="o";
+}
+}
+
+e1=document.forms.myform.t1.value;
+e2=document.forms.myform.t2.value;
+e3=document.forms.myform.t3.value;
+e4=document.forms.myform.t4.value;
+e5=document.forms.myform.t5.value;
+e6=document.forms.myform.t6.value;
+e7=document.forms.myform.t7.value;
+e8=document.forms.myform.t8.value;
+e9=document.forms.myform.t9.value;
+
+if([e1, e2, e3].every(val => val == 'x')||[e4, e5, e6].every(val => val == 'x')||[ e7, e8, e9].every(val => val == 'x')||[ e1, e4, e7].every(val => val == 'x')||[ e2, e5, e8].every(val => val == 'x')||[ e3, e6, e9].every(val => val == 'x')||[ e1, e5, e9].every(val => val == 'x')||[ e3, e5, e7].every(val => val == 'x'))
+{
+d=1;
+
+document.getElementById("p1").innerHTML="<p>X WINS!!</p>";
+let winSound = document.getElementById("winSound");
+winSound.currentTime = 0;  // restart sound
+winSound.play();
+document.getElementById("p1").classList.add("win");
+
+for (let i = 1; i <= 9; i++) {
+        document.forms["myform"]["t" + i].disabled = true;
+    }
+
+}
+ else if([e1, e2, e3].every(val => val == 'o')||[e4, e5, e6].every(val => val == 'o')||[ e7, e8, e9].every(val => val == 'o')||[ e1, e4, e7].every(val => val == 'o')||[ e2, e5, e8].every(val => val == 'o')||[ e3, e6, e9].every(val => val == 'o')||[ e1, e5, e9].every(val => val == 'o')||[ e3, e5, e7].every(val => val == 'o'))
+{
+d=2;
+
+document.getElementById("p1").innerHTML="<p>O WINS!!</p>";
+let winSound = document.getElementById("winSound");
+winSound.currentTime = 0;  // restart sound
+winSound.play();
+
+document.getElementById("p1").classList.add("win");
+for (let i = 1; i <= 9; i++) {
+        document.forms["myform"]["t" + i].disabled = true;
+    }
+
+}
+
+if([e1, e2, e3, e4, e5, e6, e7, e8, e9].every(val => val!=''))
+{
+if(d==0)
+{
+
+document.getElementById("p1").innerHTML="<p>oh!, Its tie match</p>";
+let loseSound = document.getElementById("loseSound");
+loseSound.currentTime = 0;  // restart sound
+loseSound.play();
+document.getElementById("p1").classList.add("win");
+
+for (let i = 1; i <= 9; i++) {
+        document.forms["myform"]["t" + i].disabled = true;
+    }
+
+
+}
+}
+
+
+}
+
+</script>
+</head>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.head {
+  font-family: Algerian;
+  font-size: 32px;
+  color: white;
+  padding: 12px 30px;
+  margin-bottom: 20px;
+  border-radius: 30px;
+
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  text-shadow: 2px 2px 6px black;
+}
+
+/* Game container */
+.c {
+  width: 320px;
+  height: 360px;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 20px;
+   
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Status text */
+#p1 {
+  height: 30px;
+  top: 10px;
+  line-height: 30px;
+  font-size: 22px;
+  font-family:times new roman;
+  font-weight: bold;
+  border-radius: 2px;
+  padding: 0;
+  margin-bottom: 15px;
+  color: white;
+
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-shadow: 2px 2px 6px black;
+  opacity: 1;
+}
+.win {
+  animation: popWin 0.6s ease forwards;
+}
+
+@keyframes popWin {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Game cells */
+.b, .d {
+  width: 80px;
+  height: 80px;
+  margin: 5px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 2px solid #444;
+  background: #f4f4f4;
+  transition: 0.2s;
+}
+
+.cell {
+  width: 80px;
+  height: 80px;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid #444;
+  cursor: pointer;
+  background: #f4f4f4;
+}
+/* Hover effect */
+.b:hover, .d:hover {
+  background: #e0e0e0;
+}
+
+/* Restart button */
+input[type="reset"] {
+  margin-top: 20px;
+  width: 180px;
+  font-family:times new roman;
+  height: 45px;
+  border-radius: 25px;
+  font-size: 18px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+input[type="reset"]:hover {
+  background: #c33764;
+}
+</style>
+
+<body>
+<h1 class="head">TIC TAC TOE</h1>
+
+<form name="myform" align="center" >
+<div class="c">
+<br><p id="p1" ></p>
+<br>
+<div class="board">
+<input type="text" name="t1" class="cell" onclick="change('t1')" readonly="true">
+<input type="text" name="t2" class="cell" onclick="change('t2')" readonly="true">
+<input type="text" name="t3" class="cell" onclick="change('t3')" readonly="true">
+<br>
+<input type="text" name="t4" class="cell" onclick="change('t4')" readonly="true" >
+<input type="text" name="t5" class="cell" onclick="change('t5')" readonly="true">
+<input type="text" name="t6" class="cell" onclick="change('t6')" readonly="true"><br>
+<input type="text" name="t7" class="cell" onclick="change('t7')"readonly="true">
+<input type="text" name="t8" class="cell" onclick="change('t8')"readonly="true">
+<input type="text" name="t9" class="cell" onclick="change('t9')"readonly="true"><br><br>
+</div>
+</div>
+<input type="reset" value="RESTART" style="" onclick="rese()">
+</form>
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="winSound" src="win.mp3"></audio>
+<audio id="loseSound" src="fail.mp3"></audio>
+</body>
+</html>
+
